@@ -1,0 +1,217 @@
+:root {
+  --bg-top: #fff4ec;
+  --bg-middle: #ffe0dc;
+  --bg-bottom: #ffd3d9;
+  --card: rgba(255, 255, 255, 0.72);
+  --card-strong: rgba(255, 255, 255, 0.84);
+  --text-main: #4d2133;
+  --text-soft: #7b3f57;
+  --accent: #e85d75;
+  --accent-dark: #b83f59;
+  --shadow: 0 24px 60px rgba(171, 67, 94, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: "Montserrat", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.8), transparent 30%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-middle) 45%, var(--bg-bottom) 100%);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.emoji-background {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.emoji {
+  position: absolute;
+  bottom: -10vh;
+  opacity: 0.3;
+  filter: blur(0.2px);
+  animation-name: floatUp;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+.hero,
+.reasons {
+  backdrop-filter: blur(12px);
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 40px 24px 32px;
+  text-align: center;
+}
+
+.hero__eyebrow,
+.reasons__eyebrow {
+  margin: 0 0 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--text-soft);
+}
+
+.hero h1,
+.reasons h2 {
+  margin: 0;
+  font-family: "Marck Script", cursive;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--accent-dark);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+
+.hero__lead,
+.reasons__header p {
+  width: min(720px, 100%);
+  margin: 20px auto 0;
+  line-height: 1.75;
+  font-size: 1rem;
+}
+
+.photo-card {
+  width: min(520px, 100%);
+  margin: 32px auto 28px;
+  padding: 14px;
+  background: var(--card-strong);
+  border-radius: 28px;
+  box-shadow: 0 18px 40px rgba(171, 67, 94, 0.18);
+}
+
+.photo-card__image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(232, 93, 117, 0.2), rgba(255, 255, 255, 0.65));
+}
+
+.photo-card__note {
+  padding: 16px 10px 6px;
+  font-size: 0.97rem;
+  line-height: 1.6;
+  color: var(--text-soft);
+}
+
+.love-button {
+  border: 0;
+  border-radius: 999px;
+  padding: 18px 30px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff7fa;
+  background: linear-gradient(135deg, #f27b91, #d94867);
+  box-shadow: 0 18px 36px rgba(217, 72, 103, 0.28);
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.love-button:hover,
+.love-button:focus-visible {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 22px 42px rgba(217, 72, 103, 0.34);
+  filter: saturate(1.08);
+}
+
+.reasons {
+  margin-top: 26px;
+  padding: 34px 24px 40px;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hidden {
+  display: none;
+}
+
+.reasons__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style-position: inside;
+}
+
+.reasons__list li {
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  box-shadow: 0 10px 24px rgba(171, 67, 94, 0.1);
+}
+
+@keyframes floatUp {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate3d(var(--drift), -120vh, 0) rotate(18deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    width: min(100% - 20px, 1000px);
+    padding-top: 20px;
+    padding-bottom: 28px;
+  }
+
+  .hero,
+  .reasons {
+    border-radius: 24px;
+  }
+
+  .hero {
+    padding: 28px 16px 24px;
+  }
+
+  .reasons {
+    padding: 28px 16px 32px;
+  }
+
+  .reasons__list {
+    grid-template-columns: 1fr;
+  }
+
+  .love-button {
+    width: 100%;
+  }
+}

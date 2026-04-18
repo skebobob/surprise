@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Для моей любимой</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="emoji-background" aria-hidden="true"></div>
+
+  <main class="page">
+    <section class="hero">
+      <p class="hero__eyebrow">Моей самой любимой девушке</p>
+      <h1>Ты делаешь мой мир красивее, теплее и счастливее каждый день.</h1>
+      <p class="hero__lead">
+        Этот маленький сайт я сделал, чтобы еще раз напомнить тебе, как сильно я тебя люблю,
+        как ценю каждую нашу минуту и как благодарен судьбе за тебя.
+      </p>
+
+      <div class="photo-card">
+        <img
+          src="assets/our-photo.jpg"
+          alt="Наше совместное фото"
+          class="photo-card__image"
+        >
+        <div class="photo-card__note">
+          Здесь наше любимое фото и один из самых дорогих моментов моего сердца.
+        </div>
+      </div>
+
+      <button class="love-button" id="toggleReasons" type="button">
+        Нажми на меня, если любишь
+      </button>
+    </section>
+
+    <section class="reasons hidden" id="reasonsSection">
+      <div class="reasons__header">
+        <p class="reasons__eyebrow">101 причина</p>
+        <h2>Почему я люблю тебя</h2>
+        <p>
+          На самом деле причин намного больше. Но вот первые 101, которые всегда живут у меня в сердце.
+        </p>
+      </div>
+
+      <ol class="reasons__list" id="reasonsList"></ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
